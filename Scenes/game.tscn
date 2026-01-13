@@ -1,0 +1,131 @@
+[gd_scene load_steps=7 format=3 uid="uid://cy7d2jvyve6uf"]
+
+[ext_resource type="Texture2D" uid="uid://chhymxk2ogo2o" path="res://AssetBundle/Sprites/ForestBackground.png" id="1_1bjbj"]
+[ext_resource type="Script" path="res://Scripts/gamemanager.gd" id="1_52qkf"]
+[ext_resource type="PackedScene" uid="uid://d3vvmjesktgat" path="res://Scenes/player.tscn" id="2_0wwls"]
+[ext_resource type="PackedScene" uid="uid://dntnybps56n5q" path="res://Scenes/slime.tscn" id="3_ybive"]
+[ext_resource type="FontFile" uid="uid://bfjmv228m2ch" path="res://AssetBundle/Uranus_Pixel_11Px.ttf" id="5_lxhld"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_pssde"]
+normal = Vector2(-0.884945, -0.465695)
+distance = -23.7439
+
+[node name="Node2D" type="Node2D" node_paths=PackedStringArray("spawn_timer", "score_lable", "game_over_label")]
+y_sort_enabled = true
+script = ExtResource("1_52qkf")
+slime_scene = ExtResource("3_ybive")
+spawn_timer = NodePath("Timer")
+score_lable = NodePath("CanvasLayer/Label")
+game_over_label = NodePath("CanvasLayer/GameOver label")
+
+[node name="background1" type="Sprite2D" parent="."]
+position = Vector2(-191.359, 0.0937378)
+scale = Vector2(1.59701, 1.5221)
+texture = ExtResource("1_1bjbj")
+
+[node name="background2" type="Sprite2D" parent="."]
+position = Vector2(187.969, -1.21874)
+scale = Vector2(1.56693, 1.50156)
+texture = ExtResource("1_1bjbj")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(1.51, 1.51)
+
+[node name="player" parent="." instance=ExtResource("2_0wwls")]
+position = Vector2(-264, 100)
+
+[node name="boundary" type="Node2D" parent="."]
+metadata/_edit_lock_ = true
+
+[node name="StaticBody2D" type="StaticBody2D" parent="boundary"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="boundary/StaticBody2D"]
+position = Vector2(-0.999998, 153)
+rotation = 1.0472
+shape = SubResource("WorldBoundaryShape2D_pssde")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="boundary"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="boundary/StaticBody2D2"]
+position = Vector2(336, 104)
+rotation = -0.48747
+shape = SubResource("WorldBoundaryShape2D_pssde")
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="boundary"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="boundary/StaticBody2D3"]
+position = Vector2(-343, 104)
+rotation = -3.66765
+shape = SubResource("WorldBoundaryShape2D_pssde")
+
+[node name="StaticBody2D4" type="StaticBody2D" parent="boundary"]
+position = Vector2(0, -150)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="boundary/StaticBody2D4"]
+position = Vector2(-3, 197)
+rotation = -2.08933
+shape = SubResource("WorldBoundaryShape2D_pssde")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 3.0
+autostart = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Label" type="Label" parent="CanvasLayer"]
+anchors_preset = -1
+anchor_left = -0.294
+anchor_top = -0.27
+anchor_right = -0.294
+anchor_bottom = -0.27
+offset_left = 355.688
+offset_top = 191.96
+offset_right = 499.688
+offset_bottom = 240.96
+rotation = -6.30061
+theme_override_fonts/font = ExtResource("5_lxhld")
+theme_override_font_sizes/font_size = 48
+text = "score:0"
+
+[node name="GameOver label" type="Label" parent="CanvasLayer"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -317.0
+offset_top = -69.0
+offset_right = 317.0
+offset_bottom = 51.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -6.27519
+theme_override_colors/font_outline_color = Color(0.250233, 0.498511, 0.338189, 1)
+theme_override_constants/outline_size = 60
+theme_override_fonts/font = ExtResource("5_lxhld")
+theme_override_font_sizes/font_size = 120
+text = "GAME OVER!"
+
+[node name="GameOver label2" type="Label" parent="CanvasLayer/GameOver label"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -321.969
+offset_top = 69.0438
+offset_right = 312.031
+offset_bottom = 189.044
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -6.27519
+theme_override_colors/font_outline_color = Color(0.250233, 0.498511, 0.338189, 1)
+theme_override_constants/outline_size = 20
+theme_override_fonts/font = ExtResource("5_lxhld")
+theme_override_font_sizes/font_size = 40
+text = "游戏指导毛豆"
+horizontal_alignment = 1
+
+[connection signal="timeout" from="Timer" to="." method="_spawn_slim"]

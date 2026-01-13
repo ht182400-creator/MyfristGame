@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://b5fasg1x31fs7"]
+
+[ext_resource type="AudioStream" uid="uid://b16fsiaomoq40" path="res://AssetBundle/Audio/BGM.ogg" id="1_sl4e7"]
+
+[node name="backgroundSound" type="AudioStreamPlayer"]
+stream = ExtResource("1_sl4e7")
+autoplay = true
